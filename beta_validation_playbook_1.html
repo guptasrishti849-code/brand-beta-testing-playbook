@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta Validation Playbook — Ceramics & Glassware</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f9f7f4;
+    color: #1a1a1a;
+    padding: 2rem 1rem;
+    min-height: 100vh;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+  .subtitle { font-size: 14px; color: #666; margin-bottom: 1.5rem; }
+  .summary-row { display: flex; gap: 10px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .stat { flex: 1; min-width: 140px; background: #fff; border: 1px solid #e8e5e0; border-radius: 10px; padding: 0.9rem 1rem; text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 600; color: #1a1a1a; }
+  .stat-label { font-size: 11px; color: #888; margin-top: 3px; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #555; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 10px; }
+  .pill-who-a { background: #dbeafe; color: #1e40af; }
+  .pill-who-b { background: #fce7f3; color: #9d174d; }
+  .pill-who-both { background: #fef3c7; color: #92400e; }
+  .pill-time { background: #f3f4f6; color: #4b5563; }
+  .pill-cost { background: #d1fae5; color: #065f46; }
+  .pill-critical { background: #fee2e2; color: #991b1b; }
+  .week-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .wbtn {
+    padding: 6px 14px; font-size: 12px; font-weight: 500;
+    border: 1px solid #d1cfc9; border-radius: 20px;
+    background: transparent; color: #666; cursor: pointer; transition: all .15s;
+  }
+  .wbtn.active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  .wbtn:hover:not(.active) { background: #f3f1ee; }
+  .week-block { display: none; }
+  .week-block.active { display: block; }
+  .week-label { font-size: 11px; font-weight: 500; letter-spacing: .05em; color: #999; text-transform: uppercase; margin-bottom: 4px; }
+  .week-title { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 6px; }
+  .week-goal {
+    font-size: 13px; color: #555; padding: 10px 14px;
+    background: #f3f1ee; border-left: 3px solid #c9c5be;
+    margin-bottom: 1rem; line-height: 1.6;
+  }
+  .tasks { display: flex; flex-direction: column; gap: 10px; }
+  .task-card {
+    border: 1px solid #e8e5e0; border-radius: 12px;
+    padding: 14px 16px; background: #fff;
+  }
+  .task-top { display: flex; gap: 10px; align-items: flex-start; }
+  .task-num { font-size: 11px; font-weight: 600; color: #bbb; min-width: 22px; padding-top: 2px; }
+  .task-main { flex: 1; }
+  .task-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 5px; }
+  .task-desc { font-size: 12px; color: #555; line-height: 1.65; margin-bottom: 8px; }
+  .task-meta { display: flex; gap: 5px; flex-wrap: wrap; }
+  .divider { height: 1px; background: #e8e5e0; margin: 1.5rem 0; }
+  .decision-box {
+    border: 1px solid #d1cfc9; border-radius: 10px;
+    padding: 14px 16px; margin-top: 1rem; background: #f9f7f4;
+  }
+  .decision-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 10px; }
+  .decision-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .decision-metric {
+    flex: 1; min-width: 120px; background: #fff;
+    border-radius: 8px; padding: 10px 12px;
+    border: 1px solid #e8e5e0;
+  }
+  .dm-val { font-size: 17px; font-weight: 600; }
+  .dm-label { font-size: 11px; color: #888; margin-top: 3px; line-height: 1.4; }
+  .dm-green { color: #065f46; }
+  .dm-red { color: #991b1b; }
+  .dm-amber { color: #92400e; }
+  .footer {
+    display: flex; justify-content: space-between; flex-wrap: wrap;
+    gap: 8px; padding: 1rem 0 0;
+    font-size: 12px; color: #999;
+    border-top: 1px solid #e8e5e0; margin-top: 0.5rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <h1>Beta Validation Playbook</h1>
+  <p class="subtitle">Ceramics &amp; Glassware Dropshipping Brand &nbsp;·&nbsp; 5-week demand test before any real investment</p>
+
+  <div class="summary-row">
+    <div class="stat"><div class="stat-num">₹7–25K</div><div class="stat-label">Estimated investment</div></div>
+    <div class="stat"><div class="stat-num">4–6 wks</div><div class="stat-label">To first sale</div></div>
+    <div class="stat"><div class="stat-num">3 phases</div><div class="stat-label">Lean → test → scale</div></div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="pill pill-who-a">Founder A</span> brand, content, creative</div>
+    <div class="legend-item"><span class="pill pill-who-b">Founder B</span> ops, tech, ads</div>
+    <div class="legend-item"><span class="pill pill-who-both">Both</span> joint decisions</div>
+    <div class="legend-item"><span class="pill pill-critical">critical</span> cannot skip</div>
+  </div>
+
+  <div class="week-nav">
+    <button class="wbtn active" onclick="show('w1')">Week 1</button>
+    <button class="wbtn" onclick="show('w2')">Week 2</button>
+    <button class="wbtn" onclick="show('w3')">Week 3</button>
+    <button class="wbtn" onclick="show('w4')">Week 4</button>
+    <button class="wbtn" onclick="show('w5')">Week 5 — read the data</button>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-block active" id="w1">
+    <div class="week-label">Week 1 · Days 1–7</div>
+    <div class="week-title">Brand foundation — zero spend</div>
+    <div class="week-goal">Goal: Leave this week with a brand name, visual identity, and a mood board you both agree on. Nothing goes live yet.</div>
+    <div class="tasks">
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">1.1</div><div class="task-main">
+          <div class="task-title">Define your niche angle in one sentence</div>
+          <div class="task-desc">Before naming anything, align on what the brand actually stands for. Write one sentence: "We sell [specific product] for [specific person] who wants [specific feeling]." Example: "We sell handcrafted-aesthetic mugs and gifting sets for young urban Indians who want their everyday rituals to feel intentional." This sentence will guide every creative decision for the next 5 weeks.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 1, 2 hrs</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">1.2</div><div class="task-main">
+          <div class="task-title">Competitor and content audit on Instagram</div>
+          <div class="task-desc">Founder A spends 3 hours on Instagram. Search: "ceramic mugs India," "aesthetic drinkware gifting," "pottery India buy." Find 10 accounts. For each note: follower count, what content format works, price points mentioned, how they describe products, tone of captions. Save everything in a shared Google Doc. This is your free market research — do not skip it.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 1–2, 3 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">1.3</div><div class="task-main">
+          <div class="task-title">Build a Pinterest mood board</div>
+          <div class="task-desc">Founder A creates a Pinterest board with 40–60 images: product aesthetics, lifestyle photography, colour palettes, typography styles, packaging inspiration. Look for ceramic, pottery, and slow-living content. This board becomes the visual bible — every photo you shoot and every post you design should feel like it belongs here.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 2–3, 2 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">1.4</div><div class="task-main">
+          <div class="task-title">Decide brand name and check availability</div>
+          <div class="task-desc">Brainstorm 10–15 names. Filter by: easy to say, evocative, not already taken on Instagram. Names to draw inspiration from — grounded, earthy Hindi/Urdu/Sanskrit words work well (Mitti, Arth, Kasai, Rooz, Khaali, Bhaand). Once you pick a shortlist of 3, check Instagram handle availability and Google search for conflicts. Lock one name by end of Day 4.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 3–4</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">1.5</div><div class="task-main">
+          <div class="task-title">Create logo and brand kit in Canva</div>
+          <div class="task-desc">Founder A uses Canva (free tier is enough). Create: a wordmark logo, pick 2 brand colours (stay earthy — terracotta, sage, off-white, warm beige, muted clay tones), and pick one font pairing. Export logo in PNG and white variant. This does not need to be perfect — it needs to be consistent. You can always refine later.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 5–6, 3–4 hrs</span><span class="pill pill-cost">₹0 (Canva free)</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">1.6</div><div class="task-main">
+          <div class="task-title">Set up the shared ops infrastructure</div>
+          <div class="task-desc">Founder B sets up: one shared Gmail for the brand, one shared Google Drive folder with subfolders (Brand Assets, Content, Ads, Data), and a simple Google Sheet with tabs — Content Calendar, Ad Tracker, and Interest Tracker. Also register the Instagram handle immediately once the name is locked.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 5–7, 2 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block" id="w2">
+    <div class="week-label">Week 2 · Days 8–14</div>
+    <div class="week-title">Content creation — build the feed before going live</div>
+    <div class="week-goal">Goal: Have 12–15 pieces of content ready (posts + reels) before the account goes public. The page should look lived-in on day one.</div>
+    <div class="tasks">
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">2.1</div><div class="task-main">
+          <div class="task-title">Source visual assets — no product needed</div>
+          <div class="task-desc">Three options — use all three. (A) Buy 2–3 cheap ceramic mugs or glasses from a local store (Ikea, Fab India, any home decor market). Cost: ₹300–600. These are props for photography, not for sale. (B) Download 20–30 free aesthetic images from Unsplash and Pexels. (C) Generate product-style visuals using ChatGPT image generation or Adobe Firefly. Combine all three sources for variety.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 8–9</span><span class="pill pill-cost">₹300–600 props only</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">2.2</div><div class="task-main">
+          <div class="task-title">Photography shoot day</div>
+          <div class="task-desc">Dedicate one full day. Use your phone. Set up near a window for natural light (8–11am ideal). Surfaces: wooden table, white bedsheet, tiles, notebook. Style the mug with coffee or chai in it. Shoot 40–50 photos; you'll use 15–20. Shoot in portrait (4:5) for feed and vertical (9:16) for reels. Edit in Lightroom Mobile (free) using a consistent preset.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 10, full day</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">2.3</div><div class="task-main">
+          <div class="task-title">Create 12 feed posts in Canva</div>
+          <div class="task-desc">Mix: 5 product/lifestyle photos, 3 text-based posts ("your morning deserves better"), 2 product reveal posts with pricing, 1 brand intro post, 1 "launching soon" teaser. Write captions for each — 1–2 lines + 5–8 relevant hashtags. Do not use more than 10 hashtags.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 11–12, 4–5 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">2.4</div><div class="task-main">
+          <div class="task-title">Create 2–3 short reels</div>
+          <div class="task-desc">Reels are your primary reach driver. Ideas: (A) B-roll of mug being held, steam rising, trending audio. (B) "5 reasons your morning needs this" — text overlay on lifestyle clips. (C) "Affordable aesthetic finds" — quick cuts. Edit in CapCut (free). Keep each reel under 15 seconds. Use trending audio from Instagram's reel library.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 12–13, 3 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">2.5</div><div class="task-main">
+          <div class="task-title">Set up the interest capture system</div>
+          <div class="task-desc">Founder B builds a Google Form: "We're launching soon — tell us what you'd love." Fields: Name, WhatsApp number, What interests you most (Mugs / Tea sets / Gift bundles / All of it), Budget comfort (under ₹500 / ₹500–999 / ₹1000+). Shorten the link with Bitly. This form is your CTA for all ads and posts — not a "buy" button.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 8–9, 2 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">2.6</div><div class="task-main">
+          <div class="task-title">Complete Instagram profile setup</div>
+          <div class="task-desc">Switch to Instagram Business account. Bio: what you sell + who it's for + CTA. Example: "Aesthetic ceramics for your daily rituals · Mugs, tea sets, gifting · Launching soon — tap link to register interest." Add the Google Form link in bio. Set up 3–4 Highlights: "Products," "Gifting," "About," "Reviews." Do not go public yet.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 13–14, 1–2 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-block" id="w3">
+    <div class="week-label">Week 3 · Days 15–21</div>
+    <div class="week-title">Soft launch — warm network first</div>
+    <div class="week-goal">Goal: Go public. Get first 30–50 form submissions from your own network before spending on ads. This is free signal.</div>
+    <div class="tasks">
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">3.1</div><div class="task-main">
+          <div class="task-title">Upload all 12 posts and go public on Day 15</div>
+          <div class="task-desc">Post all 12 feed posts over 2 days (6 on Day 15, 6 on Day 16) — not all at once, spaced 2–3 hours apart. Post your first reel on Day 15. Switch profile to public. The account should look complete and active on day one — not like it was created yesterday.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 15–16</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">3.2</div><div class="task-main">
+          <div class="task-title">Personal network blast — WhatsApp and personal IG</div>
+          <div class="task-desc">Both founders send a personal WhatsApp message to everyone in their contacts — individually, not a broadcast. Message: "Hey! My friend and I just started something — it's a ceramics and aesthetic drinkware brand called [Name]. Would mean a lot if you checked it out and filled this quick form [link]. Takes 30 seconds." Target: 50–80 personal messages each. Personal messages convert 5–10x better than broadcasts.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 15–17, 2 hrs each</span><span class="pill pill-cost">₹0</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">3.3</div><div class="task-main">
+          <div class="task-title">Post on personal Instagram accounts</div>
+          <div class="task-desc">Both founders post a story on their personal Instagram: share the brand's page, add a "check it out" sticker linking to the form. Also post one feed post on your personal account. Ask 5–10 close friends to reshare your story. This is your first organic amplification.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 15, 30 mins</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">3.4</div><div class="task-main">
+          <div class="task-title">Post in relevant communities</div>
+          <div class="task-desc">Founder B posts in: college WhatsApp groups (alumni, batch groups), Reddit India communities (r/india, r/IndianFashionAddicts), and Facebook groups for home decor/gifting in India. Keep the post genuine — "We're validating interest for an aesthetic ceramics brand in India — 30-second form would help us a lot." Pick 5–8 groups max.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 16–18, 2 hrs</span><span class="pill pill-cost">₹0</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">3.5</div><div class="task-main">
+          <div class="task-title">Keep posting — 1 post or reel every 2 days</div>
+          <div class="task-desc">Do not go quiet after launch day. Post a reel on Day 17, a feed post on Day 19, another reel on Day 21. Use your pre-made content bank. Engage with every comment and DM within 2 hours — the algorithm rewards accounts that respond quickly.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Ongoing, 30 mins/day</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">3.6</div><div class="task-main">
+          <div class="task-title">Track every response in the Interest Tracker sheet</div>
+          <div class="task-desc">Founder B logs every form submission, every DM, every "I'm interested" reply into the tracker. Columns: Name, Contact, Source (personal WA / personal IG / community / organic Instagram), What they want, Budget indicated. By end of Week 3 you want to understand: where is interest coming from, what product is most asked about, what price point feels right.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Ongoing through week</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block" id="w4">
+    <div class="week-label">Week 4 · Days 22–28</div>
+    <div class="week-title">Paid ads — test cold audience interest</div>
+    <div class="week-goal">Goal: Spend ₹3,000–5,000 on Meta ads. Drive cold (strangers) traffic to your form. Measure cost per response.</div>
+    <div class="tasks">
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">4.1</div><div class="task-main">
+          <div class="task-title">Set up Meta Business Manager and Ads account</div>
+          <div class="task-desc">Founder B sets up Meta Business Manager (business.facebook.com). Connect the Instagram account. Set up a Payments method (UPI or card). Create one Ad Account. Do not boost directly from Instagram — always use Ads Manager for proper targeting control. Install Meta Pixel on your Google Form landing page if possible.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 22–23, 2–3 hrs</span><span class="pill pill-cost">₹0 setup</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">4.2</div><div class="task-main">
+          <div class="task-title">Create 2 ad creatives to split test</div>
+          <div class="task-desc">Founder A creates two versions. Creative A: lifestyle reel — mug being held, morning routine, minimal text overlay "Your morning ritual, elevated." Creative B: direct product post — clean product photo with "Aesthetic ceramics under ₹799 · Launching soon in India." Same CTA on both: "Register interest." This tells you whether lifestyle or product-forward content works better with cold audiences.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Day 22–23, 3 hrs</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">4.3</div><div class="task-main">
+          <div class="task-title">Launch first ad campaign — traffic objective</div>
+          <div class="task-desc">Founder B sets up one campaign. Objective: Traffic (to the Google Form). Budget: ₹300/day. Run 7 days = ₹2,100. Targeting: Age 18–30, Female skewed (60/40), Cities — Mumbai, Delhi, Bengaluru, Hyderabad, Pune, Chennai. Interests: Home decor, Gifting, Aesthetic, Coffee, Pottery, Slow living. Run both creatives under the same ad set. Pause the weaker creative after Day 3.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 24, 2 hrs to set up</span><span class="pill pill-cost">₹2,100 (₹300/day × 7)</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">4.4</div><div class="task-main">
+          <div class="task-title">Daily ad check — 15 minutes every morning</div>
+          <div class="task-desc">Founder B checks Ads Manager every morning. Track: impressions, link clicks, CTR, CPC, and form submissions. Normal benchmarks for India: CTR 1–3% is decent, CPC ₹3–12 is acceptable. If CTR is below 0.5% after 2 days, the creative is not working — pause and try a new one. Log all daily numbers in the Ad Tracker sheet.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">15 mins/day</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">4.5</div><div class="task-main">
+          <div class="task-title">DM everyone who engages with the ad</div>
+          <div class="task-desc">Every person who comments on your ad post or follows your account from the ad — Founder A sends a personal DM within 24 hours. Message: "Hey! Thanks for following — we're launching soon. What kind of products are you most excited about?" This converts passive interest into a real conversation. Log every response in the tracker.</div>
+          <div class="task-meta"><span class="pill pill-who-a">Founder A</span><span class="pill pill-time">Daily, 20–30 mins</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">4.6</div><div class="task-main">
+          <div class="task-title">Run one pre-order DM experiment</div>
+          <div class="task-desc">By Day 26, take your 20–30 warmest leads from the form. DM each one personally: "Hey [Name]! We're doing a small founding batch of 20 orders before our official launch — would you want to grab one at ₹599 for a mug / ₹899 for a gift set? Payment via UPI." See how many say yes. Even 3–5 positive responses here is a very strong signal — the closest you get to real purchase intent without a live store.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 26–28</span><span class="pill pill-critical">highest signal test</span></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div class="week-block" id="w5">
+    <div class="week-label">Week 5 · Days 29–35</div>
+    <div class="week-title">Read the data — go or no-go decision</div>
+    <div class="week-goal">Goal: Sit down with all your data and make a clear, evidence-based decision on whether and how to proceed.</div>
+    <div class="tasks">
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">5.1</div><div class="task-main">
+          <div class="task-title">Compile your validation scorecard</div>
+          <div class="task-desc">Pull all data into one view. Count: total form submissions, where they came from, how many people DM'd with genuine questions, how many responded positively to the pre-order DM, your ad CTR and cost per form submission, and your top-requested product and price point. You now have real data, not gut feeling.</div>
+          <div class="task-meta"><span class="pill pill-who-b">Founder B</span><span class="pill pill-time">Day 29, 2 hrs</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">5.2</div><div class="task-main">
+          <div class="task-title">Decision framework — what the numbers mean</div>
+          <div class="task-desc">Strong green light: 80+ form responses total, cost per form submission under ₹60 from ads, 3+ people said yes to the pre-order DM, DMs from strangers with genuine product questions. Weak signal: 30–60 responses, high ad costs, no pre-order interest — diagnose before spending more. Red flag: fewer than 20 responses despite personal outreach, zero pre-order interest — seriously reconsider the product-market fit.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 30, joint review</span><span class="pill pill-critical">critical</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">5.3</div><div class="task-main">
+          <div class="task-title">If green light — immediate next steps</div>
+          <div class="task-desc">Contact the 2–3 suppliers you've been researching in parallel during Week 3. Order samples of your top 2–3 products (₹1,500–3,000). Set up a simple Shopify store or Instagram Shop. Reach back out to your pre-order interested leads with "We're officially launching — here's how to order." Your first customers are already waiting.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Week 5–6</span><span class="pill pill-cost">₹1,500–3,000 samples</span></div>
+        </div></div>
+      </div>
+      <div class="task-card">
+        <div class="task-top"><div class="task-num">5.4</div><div class="task-main">
+          <div class="task-title">Regardless of outcome — document what you learned</div>
+          <div class="task-desc">Write a one-page summary: what content worked, what didn't, which audience responded, what product they asked about, what price point came up most, what objections you heard. This document is valuable whether you proceed or pivot. If you pivot to a different product category, you'll start that experiment 10x smarter.</div>
+          <div class="task-meta"><span class="pill pill-who-both">Both</span><span class="pill pill-time">Day 31, 1 hr</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="decision-box">
+      <div class="decision-title">Success benchmarks at end of Week 5</div>
+      <div class="decision-row">
+        <div class="decision-metric"><div class="dm-val dm-green">80+</div><div class="dm-label">Form responses = green light</div></div>
+        <div class="decision-metric"><div class="dm-val dm-green">under ₹60</div><div class="dm-label">Cost per form response (ads)</div></div>
+        <div class="decision-metric"><div class="dm-val dm-green">3–5+</div><div class="dm-label">Pre-order "yes" replies</div></div>
+      </div>
+      <div class="decision-row" style="margin-top:8px;">
+        <div class="decision-metric"><div class="dm-val dm-red">under 20</div><div class="dm-label">Form responses = re-evaluate</div></div>
+        <div class="decision-metric"><div class="dm-val dm-red">above ₹150</div><div class="dm-label">Cost per response = bad signal</div></div>
+        <div class="decision-metric"><div class="dm-val dm-amber">30–60</div><div class="dm-label">Form responses = run more tests</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="footer">
+    <span>Total estimated spend: ₹3,500–6,500 &nbsp;·&nbsp; Timeline: 5 weeks &nbsp;·&nbsp; No inventory required</span>
+  </div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.week-block').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.wbtn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const idx = { w1: 0, w2: 1, w3: 2, w4: 3, w5: 4 };
+  document.querySelectorAll('.wbtn')[idx[id]].classList.add('active');
+}
+</script>
+</body>
+</html>
